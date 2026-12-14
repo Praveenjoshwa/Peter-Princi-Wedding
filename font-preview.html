@@ -1,0 +1,281 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Peter & Princi - Typography Specimen Samples</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cinzel:wght@600;700&family=Cinzel+Decorative:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Great+Vibes&family=Italianno&family=Parisienne&family=Pinyon+Script&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #FAF7F2;
+      --gold-deep: #C5A059;
+      --gold-dark: #8E681D;
+      --text-black: #0A0C10;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg-cream);
+      color: var(--text-black);
+      padding: 30px 16px 60px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    header {
+      text-align: center;
+      max-width: 600px;
+      margin-bottom: 30px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      background: rgba(197, 160, 89, 0.15);
+      border: 1px solid rgba(197, 160, 89, 0.35);
+      padding: 5px 14px;
+      border-radius: 20px;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--text-black);
+      margin-bottom: 8px;
+    }
+    p.sub {
+      font-size: 0.95rem;
+      color: #4A5568;
+      line-height: 1.5;
+    }
+    .samples-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      width: 100%;
+      max-width: 540px;
+    }
+    .sample-card {
+      background: #FFFFFF;
+      border: 1.5px solid rgba(197, 160, 89, 0.35);
+      border-radius: 16px;
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+      position: relative;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    }
+    .sample-card:hover {
+      border-color: var(--gold-deep);
+      box-shadow: 0 6px 24px rgba(197, 160, 89, 0.2);
+    }
+    .sample-num {
+      position: absolute;
+      top: 14px;
+      left: 18px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--gold-dark);
+      background: #FDFBF7;
+      border: 1px solid rgba(197, 160, 89, 0.4);
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .font-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #64748B;
+      margin-bottom: 4px;
+    }
+    .font-style-tag {
+      font-size: 0.8rem;
+      color: var(--gold-dark);
+      font-style: italic;
+      margin-bottom: 16px;
+    }
+    .couple-preview {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 12px 0 16px;
+    }
+    .groom, .bride {
+      color: #000000;
+      line-height: 1.1;
+      font-weight: 500;
+    }
+    .rings-svg {
+      width: 72px;
+      height: 40px;
+      margin: 4px 0;
+      filter: drop-shadow(0 2px 6px rgba(120, 80, 15, 0.25));
+    }
+    .card-footer {
+      font-size: 0.82rem;
+      color: #64748B;
+      line-height: 1.4;
+      border-top: 1px solid #F1F5F9;
+      padding-top: 12px;
+      margin-top: 8px;
+    }
+
+    /* 1. Great Vibes */
+    .f-great-vibes .groom, .f-great-vibes .bride {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3.6rem;
+    }
+
+    /* 2. Pinyon Script */
+    .f-pinyon .groom, .f-pinyon .bride {
+      font-family: 'Pinyon Script', cursive;
+      font-size: 3.8rem;
+    }
+
+    /* 3. Parisienne */
+    .f-parisienne .groom, .f-parisienne .bride {
+      font-family: 'Parisienne', cursive;
+      font-size: 3.2rem;
+    }
+
+    /* 4. Italianno */
+    .f-italianno .groom, .f-italianno .bride {
+      font-family: 'Italianno', cursive;
+      font-size: 4.4rem;
+    }
+
+    /* 5. Cinzel Decorative */
+    .f-cinzel .groom, .f-cinzel .bride {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="badge">Typography Samples</div>
+    <h1>Peter &amp; Princi</h1>
+    <p class="sub">Here is how the bride and groom's names look in each of the 5 luxury font styles, centered with the interlocked gold wedding rings.</p>
+  </header>
+
+  <div class="samples-grid">
+
+    <!-- Sample 1: Great Vibes -->
+    <div class="sample-card f-great-vibes">
+      <div class="sample-num">1</div>
+      <div class="font-title">Great Vibes</div>
+      <div class="font-style-tag">The Timeless Royal Wedding Classic</div>
+      <div class="couple-preview">
+        <div class="groom">Peter</div>
+        <svg viewBox="0 0 110 60" class="rings-svg">
+          <ellipse cx="40" cy="34" rx="21" ry="17" fill="none" stroke="#D4AF37" stroke-width="4.4" transform="rotate(-12 40 34)"/>
+          <ellipse cx="70" cy="34" rx="21" ry="17" fill="none" stroke="#D4AF37" stroke-width="4.4" transform="rotate(12 70 34)"/>
+          <path d="M 29 23 A 21 17 0 0 1 54 27" fill="none" stroke="#D4AF37" stroke-width="4.4" stroke-linecap="round" transform="rotate(-12 40 34)"/>
+          <polygon points="65.5,13 74.5,13 77,8 63,8" fill="#FFFFFF" stroke="#93C5FD" stroke-width="0.5"/>
+          <polygon points="63,8 70,3.5 77,8" fill="#FFFFFF" stroke="#BAE6FD" stroke-width="0.5"/>
+          <polygon points="65.5,13 70,18.5 74.5,13" fill="#7DD3FC" stroke="#60A5FA" stroke-width="0.4"/>
+        </svg>
+        <div class="bride">Princi</div>
+      </div>
+      <div class="card-footer">Sweeping romantic curves, fluid royal loops, and classic wedding grandeur.</div>
+    </div>
+
+    <!-- Sample 2: Pinyon Script -->
+    <div class="sample-card f-pinyon">
+      <div class="sample-num">2</div>
+      <div class="font-title">Pinyon Script</div>
+      <div class="font-style-tag">Aristocratic Cathedral Calligraphy</div>
+      <div class="couple-preview">
+        <div class="groom">Peter</div>
+        <svg viewBox="0 0 110 60" class="rings-svg">
+          <ellipse cx="40" cy="34" rx="21" ry="17" fill="none" stroke="#D4AF37" stroke-width="4.4" transform="rotate(-12 40 34)"/>
+          <ellipse cx="70" cy="34" rx="21" ry="17" fill="none" stroke="#D4AF37" stroke-width="4.4" transform="rotate(12 70 34)"/>
+          <path d="M 29 23 A 21 17 0 0 1 54 27" fill="none" stroke="#D4AF37" stroke-width="4.4" stroke-linecap="round" transform="rotate(-12 40 34)"/>
+          <polygon points="65.5,13 74.5,13 77,8 63,8" fill="#FFFFFF" stroke="#93C5FD" stroke-width="0.5"/>
+          <polygon points="63,8 70,3.5 77,8" fill="#FFFFFF" stroke="#BAE6FD" stroke-width="0.5"/>
+          <polygon points="65.5,13 70,18.5 74.5,13" fill="#7DD3FC" stroke="#60A5FA" stroke-width="0.4"/>
+        </svg>
+        <div class="bride">Princi</div>
+      </div>
+      <div class="card-footer">Slanted high-society French calligraphy, fine hairlines, and regal dignity.</div>
+    </div>
+
+    <!-- Sample 3: Parisienne -->
+    <div class="sample-card f-parisienne">
+      <div class="sample-num">3</div>
+      <div class="font-title">Parisienne</div>
+      <div class="font-style-tag">Modern Romantic &amp; Joyful</div>
+      <div class="couple-preview">
+        <div class="groom">Peter</div>
+        <svg viewBox="0 0 110 60" class="rings-svg">
+          <ellipse cx="40" cy="34" rx="21" ry="17" fill="none" stroke="#D4AF37" stroke-width="4.4" transform="rotate(-12 40 34)"/>
+          <ellipse cx="70" cy="34" rx="21" ry="17" fill="none" stroke="#D4AF37" stroke-width="4.4" transform="rotate(12 70 34)"/>
+          <path d="M 29 23 A 21 17 0 0 1 54 27" fill="none" stroke="#D4AF37" stroke-width="4.4" stroke-linecap="round" transform="rotate(-12 40 34)"/>
+          <polygon points="65.5,13 74.5,13 77,8 63,8" fill="#FFFFFF" stroke="#93C5FD" stroke-width="0.5"/>
+          <polygon points="63,8 70,3.5 77,8" fill="#FFFFFF" stroke="#BAE6FD" stroke-width="0.5"/>
+          <polygon points="65.5,13 70,18.5 74.5,13" fill="#7DD3FC" stroke="#60A5FA" stroke-width="0.4"/>
+        </svg>
+        <div class="bride">Princi</div>
+      </div>
+      <div class="card-footer">Bouncy, joyful cursive with soft rounded letterforms and warm celebration energy.</div>
+    </div>
+
+    <!-- Sample 4: Italianno -->
+    <div class="sample-card f-italianno">
+      <div class="sample-num">4</div>
+      <div class="font-title">Italianno</div>
+      <div class="font-style-tag">Slender, Tall &amp; Ultra-Refined</div>
+      <div class="couple-preview">
+        <div class="groom">Peter</div>
+        <svg viewBox="0 0 110 60" class="rings-svg">
+          <ellipse cx="40" cy="34" rx="21" ry="17" fill="none" stroke="#D4AF37" stroke-width="4.4" transform="rotate(-12 40 34)"/>
+          <ellipse cx="70" cy="34" rx="21" ry="17" fill="none" stroke="#D4AF37" stroke-width="4.4" transform="rotate(12 70 34)"/>
+          <path d="M 29 23 A 21 17 0 0 1 54 27" fill="none" stroke="#D4AF37" stroke-width="4.4" stroke-linecap="round" transform="rotate(-12 40 34)"/>
+          <polygon points="65.5,13 74.5,13 77,8 63,8" fill="#FFFFFF" stroke="#93C5FD" stroke-width="0.5"/>
+          <polygon points="63,8 70,3.5 77,8" fill="#FFFFFF" stroke="#BAE6FD" stroke-width="0.5"/>
+          <polygon points="65.5,13 70,18.5 74.5,13" fill="#7DD3FC" stroke="#60A5FA" stroke-width="0.4"/>
+        </svg>
+        <div class="bride">Princi</div>
+      </div>
+      <div class="card-footer">Tall, narrow graceful loops. Fits exceptionally well on all mobile screens.</div>
+    </div>
+
+    <!-- Sample 5: Cinzel Decorative -->
+    <div class="sample-card f-cinzel">
+      <div class="sample-num">5</div>
+      <div class="font-title">Cinzel Decorative</div>
+      <div class="font-style-tag">Regal Imperial Roman Capitals</div>
+      <div class="couple-preview">
+        <div class="groom">PETER</div>
+        <svg viewBox="0 0 110 60" class="rings-svg">
+          <ellipse cx="40" cy="34" rx="21" ry="17" fill="none" stroke="#D4AF37" stroke-width="4.4" transform="rotate(-12 40 34)"/>
+          <ellipse cx="70" cy="34" rx="21" ry="17" fill="none" stroke="#D4AF37" stroke-width="4.4" transform="rotate(12 70 34)"/>
+          <path d="M 29 23 A 21 17 0 0 1 54 27" fill="none" stroke="#D4AF37" stroke-width="4.4" stroke-linecap="round" transform="rotate(-12 40 34)"/>
+          <polygon points="65.5,13 74.5,13 77,8 63,8" fill="#FFFFFF" stroke="#93C5FD" stroke-width="0.5"/>
+          <polygon points="63,8 70,3.5 77,8" fill="#FFFFFF" stroke="#BAE6FD" stroke-width="0.5"/>
+          <polygon points="65.5,13 70,18.5 74.5,13" fill="#7DD3FC" stroke="#60A5FA" stroke-width="0.4"/>
+        </svg>
+        <div class="bride">PRINCI</div>
+      </div>
+      <div class="card-footer">Monumental stone-carved serif Roman capitals with ornate imperial flourishes.</div>
+    </div>
+
+  </div>
+
+</body>
+</html>

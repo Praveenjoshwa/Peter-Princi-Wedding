@@ -1,0 +1,1574 @@
+/* ==========================================================================
+   Peter & Princi — Post-Christmas Winter Wedding Ceremony & Reception
+   Theme: Frosted Winter Ivory & Ice, Royal Pine Evergreen, Holly Crimson & Champagne Gold
+   Optimized for Mobile Viewports (QR Code Scans)
+   ========================================================================== */
+
+:root {
+  /* Alternate Winter & Post-Christmas Palette */
+  --bg-main: #EFF4F8;
+  --bg-card: #FFFFFF;
+  --bg-card-glass: rgba(255, 255, 255, 0.92);
+  --bg-accent-soft: #E9F1ED;
+  --bg-warm-gold: #F3F8F5;
+
+  --pine-deep: #123B2D;
+  --pine-mid: #1D5540;
+  --pine-light: #2E7358;
+  --crimson-accent: #9E2135;
+  --crimson-deep: #751323;
+
+  --gold-primary: #C8A24B;
+  --gold-light: #E6C775;
+  --gold-deep: #1D5540;
+  --gold-gradient: linear-gradient(135deg, #256A50 0%, #174937 55%, #0F3326 100%);
+  --crimson-gradient: linear-gradient(135deg, #B3283E 0%, #8E1B2D 55%, #6B1120 100%);
+  --gold-gradient-soft: linear-gradient(135deg, rgba(29, 85, 64, 0.13) 0%, rgba(200, 162, 75, 0.14) 100%);
+
+  --text-primary: #0B1914;
+  --text-secondary: #1E322A;
+  --text-muted: #41584F;
+  --text-gold: #123B2D;
+
+  --border-gold: rgba(29, 85, 64, 0.28);
+  --border-light: rgba(200, 162, 75, 0.35);
+
+  --shadow-sm: 0 4px 12px rgba(18, 59, 45, 0.07);
+  --shadow-md: 0 12px 28px rgba(18, 59, 45, 0.13), 0 4px 12px rgba(0, 0, 0, 0.04);
+  --shadow-lg: 0 20px 46px rgba(18, 59, 45, 0.17), 0 8px 20px rgba(0, 0, 0, 0.05);
+
+  /* Typography */
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-display: 'Cinzel', serif;
+  --font-script: 'Great Vibes', cursive;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+  /* Spacing & Radii */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-full: 9999px;
+
+  --container-max: 840px;
+}
+
+/* Base Reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 17px;
+  background-color: var(--bg-main);
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  background: var(--bg-main);
+  background-image: 
+    linear-gradient(180deg, #CFE2F2 0%, #DFECF6 26%, #EEF4F9 66%, #E1ECF3 100%);
+  min-height: 100vh;
+  line-height: 1.6;
+  position: relative;
+  overflow-x: hidden;
+  padding-bottom: 74px; /* Space for mobile sticky bottom bar */
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ==========================================================================
+   Atmospheric Winter Backdrop (Twinkling Stars, Fairy Lights & Snowy Pines)
+   ========================================================================== */
+.winter-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 18% 12%, rgba(255, 248, 220, 0.45) 0%, transparent 38%),
+    radial-gradient(circle at 82% 16%, rgba(255, 255, 255, 0.55) 0%, transparent 42%),
+    radial-gradient(circle at 50% 65%, rgba(210, 228, 242, 0.4) 0%, transparent 58%),
+    linear-gradient(180deg, #C8DDF0 0%, #DCEAF5 32%, #EEF4F9 72%, #E2ECF4 100%);
+}
+
+.winter-stars-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 58%;
+  opacity: 0.92;
+}
+
+.star-twinkle,
+.star-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.star-a {
+  animation: starTwinkle 2.8s ease-in-out infinite alternate;
+}
+
+.star-b {
+  animation: starTwinkle 3.6s ease-in-out 0.9s infinite alternate;
+}
+
+.star-c {
+  animation: starTwinkle 3.2s ease-in-out 1.7s infinite alternate;
+}
+
+@keyframes starTwinkle {
+  0% { opacity: 0.38; transform: scale(0.86); }
+  100% { opacity: 1; transform: scale(1.16); }
+}
+
+.fairy-lights-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 82px;
+}
+
+.fairy-bulb {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.bulb-1 {
+  animation: bulbGlow 2.4s ease-in-out infinite alternate;
+}
+
+.bulb-2 {
+  animation: bulbGlow 2.9s ease-in-out 0.7s infinite alternate;
+}
+
+.bulb-3 {
+  animation: bulbGlow 2.6s ease-in-out 1.4s infinite alternate;
+}
+
+@keyframes bulbGlow {
+  0% { opacity: 0.62; transform: scale(0.92); }
+  100% { opacity: 1; transform: scale(1.12); }
+}
+
+.pine-silhouette-svg {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 220px;
+}
+
+/* ==========================================================================
+   Santa & Reindeer Sleigh Wipe Overlay (Opening Transition Only)
+   ========================================================================== */
+.santa-sleigh-wipe {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 390px;
+  height: 161px;
+  z-index: 100001;
+  pointer-events: none;
+  display: none;
+  will-change: transform, opacity;
+  transform-origin: center center;
+}
+
+.santa-sleigh-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Ambient Canvas — Raised z-index so celebratory particle blast explodes on top of everything! */
+#petalCanvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1000000;
+}
+
+main {
+  position: relative;
+  z-index: 2;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+
+
+/* ==========================================================================
+   Envelope Welcome Overlay & Open Invitation Modal (Winter Pine & Holly)
+   ========================================================================== */
+.envelope-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: rgba(15, 38, 30, 0.62);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 16px;
+  will-change: clip-path, opacity;
+}
+
+.envelope-overlay.opened {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.envelope-modal {
+  background: #FFFFFF;
+  border: 2px solid var(--pine-mid);
+  outline: 4px solid rgba(255, 255, 255, 0.72);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 24px 64px rgba(10, 30, 22, 0.35), inset 0 0 0 1px rgba(200, 162, 75, 0.45);
+  padding: 36px 26px 30px;
+  max-width: 450px;
+  width: 100%;
+  text-align: center;
+  position: relative;
+  transform: scale(1);
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  background-image: 
+    radial-gradient(circle at 50% 0%, rgba(206, 228, 240, 0.38) 0%, transparent 58%),
+    radial-gradient(circle at 50% 100%, rgba(29, 85, 64, 0.06) 0%, transparent 55%),
+    linear-gradient(to bottom, #FFFFFF 0%, #F4F8FB 100%);
+}
+
+.envelope-overlay.opening .envelope-modal {
+  transform: scale(1.08);
+}
+
+.envelope-wax-seal {
+  width: 62px;
+  height: 62px;
+  background: var(--crimson-gradient);
+  border-radius: 50%;
+  margin: -64px auto 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 20px rgba(117, 19, 35, 0.48), inset 0 2px 4px rgba(255, 255, 255, 0.42);
+  border: 3px solid #F7E8B5;
+  animation: sealPulse 2.5s ease-in-out infinite alternate;
+}
+
+@keyframes sealPulse {
+  0% { transform: scale(1); box-shadow: 0 6px 18px rgba(117, 19, 35, 0.42); }
+  100% { transform: scale(1.06); box-shadow: 0 8px 26px rgba(184, 41, 61, 0.58); }
+}
+
+.envelope-seal-cross {
+  color: #FFFDF7;
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+.christmas-crest {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 6px;
+}
+
+.holly-crest-svg {
+  width: 164px;
+  height: 30px;
+}
+
+.envelope-tag {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  letter-spacing: 2px;
+  color: var(--crimson-accent);
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 700;
+}
+
+.envelope-names {
+  font-family: var(--font-script);
+  font-size: clamp(3.4rem, 10vw, 4.8rem);
+  font-weight: 500;
+  line-height: 1.2;
+  margin-bottom: 4px;
+  color: var(--pine-deep);
+  background: linear-gradient(135deg, #0D3326 0%, #1F6049 40%, #C8A24B 72%, #123B2D 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 5px rgba(18, 59, 45, 0.22));
+}
+
+.envelope-event {
+  font-family: var(--font-serif);
+  font-size: 1.24rem;
+  font-weight: 700;
+  color: var(--pine-deep);
+  margin-bottom: 4px;
+}
+
+.envelope-christmas-note {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--crimson-accent);
+  margin-bottom: 10px;
+}
+
+.envelope-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  max-width: 190px;
+  margin: 0 auto 12px;
+}
+
+.envelope-divider span:not(.envelope-cross) {
+  flex: 1;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
+}
+
+.envelope-cross {
+  color: var(--pine-mid);
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.envelope-date {
+  font-size: 1.04rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+.envelope-date small {
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+  font-weight: 600;
+  display: block;
+  margin-top: 2px;
+}
+
+/* Festive Crimson & Gold Open Invitation Button */
+.open-invite-btn {
+  width: 100%;
+  background: var(--crimson-gradient);
+  color: #FFFFFF;
+  border: 1.5px solid var(--gold-light);
+  border-radius: var(--radius-full);
+  padding: 15px 24px;
+  font-family: var(--font-sans);
+  font-size: 1.12rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-shadow: 0 8px 24px rgba(117, 19, 35, 0.42);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  animation: btnPulse 2.2s infinite;
+}
+
+@keyframes btnPulse {
+  0% { transform: scale(1); box-shadow: 0 6px 20px rgba(117, 19, 35, 0.38); }
+  50% { transform: scale(1.03); box-shadow: 0 10px 30px rgba(158, 33, 53, 0.58); }
+  100% { transform: scale(1); box-shadow: 0 6px 20px rgba(117, 19, 35, 0.38); }
+}
+
+.open-invite-btn:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 10px 30px rgba(117, 19, 35, 0.56);
+}
+
+.btn-envelope-icon {
+  font-size: 1.35rem;
+}
+
+.btn-main-text {
+  letter-spacing: 0.5px;
+}
+
+.btn-music-pill {
+  background: rgba(255, 255, 255, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.envelope-hint {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--pine-mid);
+  margin-top: 14px;
+  font-style: italic;
+}
+
+/* ==========================================================================
+   Hero Section & Sacred Header
+   ========================================================================== */
+.hero-section {
+  padding-top: 50px;
+  padding-bottom: 20px;
+  text-align: center;
+}
+
+/* Dove of Peace Animation */
+.dove-peace-banner {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--bg-card-glass);
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-full);
+  padding: 6px 18px 6px 12px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-sm);
+  animation: doveFloat 4s ease-in-out infinite alternate;
+}
+
+.dove-svg {
+  width: 38px;
+  height: 26px;
+  overflow: visible;
+}
+
+.dove-wing-front {
+  transform-origin: 46px 26px;
+  animation: wingFlap 1.8s ease-in-out infinite alternate;
+}
+
+@keyframes wingFlap {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(-14deg); }
+}
+
+@keyframes doveFloat {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-4px); }
+}
+
+.dove-blessing-text {
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  letter-spacing: 1.5px;
+  color: var(--text-gold);
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.hero-card {
+  background: var(--bg-card-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1.5px solid var(--border-gold);
+  border-radius: var(--radius-lg);
+  padding: 34px 20px 28px;
+  box-shadow: var(--shadow-lg), inset 0 0 0 1px rgba(200, 162, 75, 0.22);
+  position: relative;
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(206, 228, 240, 0.34) 0%, transparent 45%),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.96) 0%, rgba(247, 250, 253, 0.94) 100%);
+}
+
+/* Corner Pine & Gold Accents */
+.hero-card::before, .hero-card::after {
+  content: '';
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  pointer-events: none;
+}
+
+.hero-card::before {
+  top: 10px;
+  left: 10px;
+  border-top: 2px solid var(--pine-mid);
+  border-left: 2px solid var(--pine-mid);
+  border-top-left-radius: 8px;
+}
+
+.hero-card::after {
+  bottom: 10px;
+  right: 10px;
+  border-bottom: 2px solid var(--crimson-accent);
+  border-right: 2px solid var(--crimson-accent);
+  border-bottom-right-radius: 8px;
+}
+
+/* Sacred Seal */
+.sacred-seal-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.sacred-seal {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--crimson-gradient);
+  border: 2px solid var(--gold-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(117, 19, 35, 0.36);
+  position: relative;
+  animation: sealPulse 3s ease-in-out infinite alternate;
+}
+
+.seal-cross {
+  color: #FFFFFF;
+  font-size: 1.35rem;
+  font-weight: 700;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.25);
+}
+
+.sacred-intro-tag {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 0.86rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-gold);
+  margin-bottom: 14px;
+  font-weight: 700;
+}
+
+.family-invitation-text {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.22rem;
+  color: #0A0C10;
+  max-width: 540px;
+  margin: 0 auto 16px;
+  line-height: 1.6;
+  font-weight: 500;
+}
+
+/* Couple Names & Betrothal Rings Animation */
+.names-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 6px 0 16px;
+}
+
+.groom-name, .bride-name {
+  font-family: var(--font-script);
+  font-size: clamp(4.4rem, 13vw, 6.4rem);
+  font-weight: 500;
+  line-height: 1.18;
+  letter-spacing: 0.5px;
+  color: var(--pine-deep);
+  background: linear-gradient(135deg, 
+    #0C2F22 0%, 
+    #1B5640 32%, 
+    #C8A24B 58%, 
+    #1A513C 80%, 
+    #0D3326 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 3px 6px rgba(18, 59, 45, 0.24));
+}
+
+/* ==========================================================================
+   Luxury Interlocking Wedding Rings (Centered Emblem, Rings Only)
+   ========================================================================== */
+.wedding-rings-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 6px 0 14px;
+  position: relative;
+}
+
+.wedding-rings-svg {
+  width: 96px;
+  height: 54px;
+  overflow: visible;
+  filter: drop-shadow(0 3px 10px rgba(120, 80, 15, 0.28));
+  animation: ringsGentleShimmer 3.5s ease-in-out infinite alternate;
+}
+
+@keyframes ringsGentleShimmer {
+  0% {
+    transform: scale(0.98);
+    filter: drop-shadow(0 2px 5px rgba(120, 80, 15, 0.22));
+  }
+  100% {
+    transform: scale(1.03);
+    filter: drop-shadow(0 5px 14px rgba(212, 175, 55, 0.55));
+  }
+}
+
+.diamond-star-glint {
+  transform-origin: 70px 3.5px;
+  animation: diamondTwinkle 2.4s ease-in-out infinite;
+}
+
+@keyframes diamondTwinkle {
+  0%, 100% {
+    transform: scale(0.85) rotate(0deg);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.35) rotate(25deg);
+    opacity: 1;
+    filter: drop-shadow(0 0 4px #FFFFFF);
+  }
+}
+
+.betrothal-tamil-tag {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.18rem;
+  font-weight: 600;
+  color: var(--crimson-accent);
+  margin-bottom: 14px;
+}
+
+.divider-floral {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  max-width: 260px;
+  margin: 0 auto 20px;
+}
+
+.divider-floral .line {
+  flex: 1;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
+}
+
+.divider-floral .symbol {
+  color: var(--pine-mid);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+/* Date & Time Highlights */
+.hero-event-details {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  background: var(--bg-warm-gold);
+  border: 1.5px solid var(--border-gold);
+  border-radius: var(--radius-md);
+  padding: 16px 22px;
+  max-width: 700px;
+  margin: 0 auto 20px;
+  flex-wrap: wrap;
+}
+
+.hero-event-details--triple {
+  justify-content: space-evenly;
+}
+
+.hero-venues-compact {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  max-width: 700px;
+  margin: 0 auto 22px;
+}
+
+.hero-venues-compact .hero-venue-preview {
+  margin-bottom: 0;
+  background: #FFFFFF;
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  justify-content: flex-start;
+  box-shadow: var(--shadow-sm);
+}
+
+.venue-role-label {
+  font-family: var(--font-display);
+  font-size: 0.72rem !important;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text-gold) !important;
+  font-weight: 700 !important;
+  margin-bottom: 2px;
+}
+
+.event-detail-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+}
+
+.detail-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--gold-gradient-soft);
+  color: var(--gold-deep);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.detail-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.detail-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.detail-sub {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: #374151;
+  font-weight: 700;
+}
+
+.detail-main {
+  font-size: 1.15rem;
+  color: #000000;
+  font-weight: 800;
+}
+
+.detail-separator {
+  width: 1.5px;
+  height: 36px;
+  background: var(--border-gold);
+}
+
+/* Church Venue Quick Line */
+.hero-venue-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.church-icon-pulse {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--gold-gradient-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold-deep);
+  flex-shrink: 0;
+}
+
+.venue-church-icon {
+  width: 22px;
+  height: 22px;
+}
+
+.venue-inline-text {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.venue-inline-text strong {
+  font-size: 1.22rem;
+  color: #000000;
+  font-weight: 800;
+}
+
+.venue-inline-text span {
+  font-size: 1.05rem;
+  color: #1E232D;
+  font-weight: 600;
+}
+
+/* Hero Actions */
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+/* Traditional Indian Hospitality Welcome Note */
+.traditional-warm-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: #F6FAFC;
+  border: 1.5px dashed var(--border-gold);
+  border-radius: var(--radius-md);
+  padding: 14px 18px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.traditional-warm-note p {
+  font-size: 1.02rem;
+  color: var(--text-primary);
+  line-height: 1.55;
+  font-weight: 600;
+}
+
+.note-lotus {
+  color: var(--crimson-accent);
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Buttons System
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 24px;
+  border-radius: var(--radius-full);
+  font-family: var(--font-sans);
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  border: 1.5px solid transparent;
+  outline: none;
+  text-align: center;
+  text-decoration: none;
+}
+
+.btn-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.btn-primary {
+  background: var(--gold-gradient);
+  color: #FFFFFF;
+  border-color: rgba(230, 199, 117, 0.55);
+  box-shadow: 0 4px 16px rgba(18, 59, 45, 0.34);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(18, 59, 45, 0.46);
+}
+
+.btn-secondary {
+  background: #FFFFFF;
+  color: var(--pine-deep);
+  border-color: var(--border-gold);
+  box-shadow: var(--shadow-sm);
+  font-weight: 700;
+}
+
+.btn-secondary:hover {
+  background: var(--bg-accent-soft);
+  border-color: var(--pine-mid);
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  background: #FFFFFF;
+  color: var(--pine-deep);
+  border-color: var(--border-gold);
+  font-weight: 700;
+}
+
+.btn-outline:hover {
+  background: rgba(29, 85, 64, 0.08);
+  color: var(--crimson-accent);
+  border-color: var(--crimson-accent);
+}
+
+.btn-whatsapp {
+  background: #25D366;
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 1.05rem;
+  box-shadow: 0 4px 16px rgba(37, 211, 102, 0.35);
+}
+
+.btn-whatsapp:hover {
+  background: #1EBE5D;
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   Section Headers
+   ========================================================================== */
+.section-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.section-tag {
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--text-gold);
+  display: block;
+  margin-bottom: 6px;
+}
+
+.section-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 5.5vw, 2.6rem);
+  font-weight: 700;
+  color: #000000;
+}
+
+.title-leaf-accent {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  max-width: 150px;
+  margin: 6px auto 10px;
+}
+
+.title-leaf-accent span {
+  flex: 1;
+  height: 1.5px;
+  background: var(--gold-primary);
+}
+
+.leaf-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.section-desc {
+  font-size: 1.05rem;
+  color: #1E232D;
+  max-width: 520px;
+  margin: 0 auto;
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   Countdown Section
+   ========================================================================== */
+.countdown-section {
+  margin: 36px 0;
+  text-align: center;
+}
+
+.countdown-wrapper {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  max-width: 560px;
+  margin: 0 auto 14px;
+}
+
+.countdown-card {
+  background: #FFFFFF;
+  border: 1.5px solid var(--border-gold);
+  border-radius: var(--radius-md);
+  padding: 16px 6px 12px;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s;
+}
+
+.countdown-card:hover {
+  transform: translateY(-2px);
+}
+
+.countdown-number {
+  font-family: var(--font-serif);
+  font-size: clamp(2.2rem, 6vw, 3rem);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--pine-deep);
+  margin-bottom: 2px;
+}
+
+.countdown-label {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #1E232D;
+  font-weight: 700;
+}
+
+.countdown-target-note {
+  font-size: 0.95rem;
+  color: #1E232D;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   Venues Section (Wedding & Reception)
+   ========================================================================== */
+.venues-section {
+  margin: 40px 0;
+}
+
+.venues-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  max-width: 740px;
+  margin: 0 auto;
+}
+
+.venue-card {
+  background: #FFFFFF;
+  border: 1.5px solid var(--border-gold);
+  border-radius: var(--radius-lg);
+  padding: 24px 20px;
+  box-shadow: var(--shadow-md);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.venue-badge {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  background: var(--gold-gradient-soft);
+  color: var(--crimson-accent);
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.venue-card-title {
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--pine-deep);
+  margin-bottom: 6px;
+}
+
+.venue-card-address {
+  font-size: 0.98rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+  line-height: 1.5;
+  margin-bottom: 6px;
+}
+
+.venue-card-time {
+  font-size: 0.92rem;
+  color: var(--pine-mid);
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.venue-card-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  margin-top: auto;
+}
+
+.venue-btn {
+  width: 100%;
+  padding: 11px 18px;
+  font-size: 0.96rem;
+}
+
+/* ==========================================================================
+   Ceremony Schedule / Program
+   ========================================================================== */
+.schedule-section {
+  margin: 40px 0;
+}
+
+.timeline-container {
+  position: relative;
+  max-width: 660px;
+  margin: 0 auto;
+  padding: 6px 0;
+}
+
+.timeline-container::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  left: 32px;
+  width: 2.5px;
+  background: linear-gradient(to bottom, transparent, var(--gold-primary), transparent);
+}
+
+.timeline-item {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.timeline-time-badge {
+  width: 72px;
+  text-align: right;
+  font-weight: 800;
+  font-size: 1.05rem;
+  color: var(--pine-deep);
+  padding-top: 8px;
+  flex-shrink: 0;
+}
+
+.timeline-dot {
+  width: 40px;
+  height: 40px;
+  background: #FFFFFF;
+  border: 2px solid var(--pine-mid);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--pine-deep);
+  box-shadow: var(--shadow-sm);
+  z-index: 2;
+  flex-shrink: 0;
+}
+
+.timeline-dot svg {
+  width: 20px;
+  height: 20px;
+}
+
+.timeline-content {
+  flex: 1;
+  background: #FFFFFF;
+  border: 1.5px solid var(--border-gold);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.timeline-title {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #000000;
+  margin-bottom: 4px;
+}
+
+.timeline-desc {
+  font-size: 1.05rem;
+  color: #1E232D;
+  line-height: 1.6;
+  font-weight: 500;
+}
+
+.timeline-item.highlight .timeline-dot {
+  background: var(--crimson-gradient);
+  border-color: var(--gold-light);
+  color: #FFFFFF;
+  box-shadow: 0 0 16px rgba(158, 33, 53, 0.42);
+}
+
+.timeline-item.highlight .timeline-content {
+  background: #F9FCFD;
+  border-color: var(--pine-mid);
+  box-shadow: var(--shadow-md);
+}
+
+.highlight-pill {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  background: rgba(158, 33, 53, 0.10);
+  color: var(--crimson-accent);
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   Share & QR Code Section
+   ========================================================================== */
+.share-section {
+  margin: 36px 0;
+}
+
+.share-card {
+  background: #FFFFFF;
+  border: 1.5px solid var(--border-gold);
+  border-radius: var(--radius-lg);
+  padding: 30px 24px;
+  box-shadow: var(--shadow-md);
+  text-align: center;
+  max-width: 580px;
+  margin: 0 auto;
+}
+
+.share-info {
+  width: 100%;
+}
+
+.share-heading {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #000000;
+  margin-bottom: 8px;
+}
+
+.share-desc {
+  font-size: 1.05rem;
+  color: #1E232D;
+  line-height: 1.55;
+  margin-bottom: 18px;
+  font-weight: 500;
+}
+
+.share-btn-row {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.share-act-btn {
+  padding: 12px 24px;
+  font-size: 0.98rem;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.site-footer {
+  margin-top: 48px;
+  padding: 40px 16px 64px;
+  text-align: center;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.88) 70%);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-top: 1px solid var(--border-gold);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+.footer-cross-seal {
+  width: 40px;
+  height: 40px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 1.5px solid var(--pine-mid);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.gold-cross-symbol {
+  font-size: 1.1rem;
+  color: var(--crimson-accent);
+}
+
+.footer-names {
+  font-family: var(--font-script);
+  font-size: 3.2rem;
+  font-weight: 500;
+  margin-bottom: 6px;
+  color: var(--pine-deep);
+  background: linear-gradient(135deg, #0C2F22 0%, #1B5640 35%, #C8A24B 68%, #0D3326 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 5px rgba(18, 59, 45, 0.24));
+}
+
+.footer-scripture {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.18rem;
+  color: var(--text-primary);
+  font-weight: 600;
+  max-width: 480px;
+  margin: 0 auto 14px;
+  line-height: 1.5;
+}
+
+.footer-scripture small {
+  font-family: var(--font-display);
+  font-style: normal;
+  font-size: 0.84rem;
+  letter-spacing: 1.5px;
+  color: var(--crimson-accent);
+  display: block;
+  margin-top: 4px;
+  font-weight: 700;
+}
+
+.footer-details {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.98rem;
+  color: #1E232D;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.footer-credits {
+  font-size: 0.85rem;
+  color: #374151;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   Sticky Mobile Action Bottom Bar (Always Accessible)
+   ========================================================================== */
+.mobile-bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 64px;
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-top: 1.5px solid var(--border-gold);
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  z-index: 1000;
+  box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.08);
+  padding: 0 8px;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.bottom-bar-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  background: transparent;
+  border: none;
+  color: #0A0C10;
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  transition: all 0.2s;
+  min-width: 64px;
+}
+
+.bottom-bar-btn svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+.bottom-bar-btn:active, .bottom-bar-btn:hover {
+  color: var(--gold-deep);
+  background: var(--bg-warm-gold);
+}
+
+/* Music Equalizer Icon in Bottom Bar */
+.music-wave-mini {
+  display: none;
+  align-items: flex-end;
+  gap: 2px;
+  height: 18px;
+}
+
+.music-wave-mini span {
+  width: 3px;
+  height: 100%;
+  background: var(--gold-deep);
+  border-radius: 2px;
+  animation: waveAnim 0.8s ease-in-out infinite alternate;
+}
+
+.music-wave-mini span:nth-child(2) { animation-delay: 0.2s; }
+.music-wave-mini span:nth-child(3) { animation-delay: 0.4s; }
+
+.bottom-bar-btn.playing .music-icon-mini {
+  display: none;
+}
+
+.bottom-bar-btn.playing .music-wave-mini {
+  display: flex;
+}
+
+@keyframes waveAnim {
+  0% { height: 4px; }
+  100% { height: 16px; }
+}
+
+/* ==========================================================================
+   Toast Notification
+   ========================================================================== */
+.toast-notification {
+  position: fixed;
+  bottom: 74px; /* Above mobile bottom bar */
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: #2B2D42;
+  color: #FFFFFF;
+  padding: 10px 20px;
+  border-radius: var(--radius-full);
+  font-size: 0.82rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  z-index: 9999;
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s;
+  white-space: nowrap;
+}
+
+.toast-notification.show {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+}
+
+/* ==========================================================================
+   Mobile-First Responsive Adjustments
+   ========================================================================== */
+@media (max-width: 680px) {
+  .fairy-lights-svg {
+    height: 62px;
+  }
+
+  .pine-silhouette-svg {
+    height: 155px;
+  }
+
+  .santa-sleigh-wipe {
+    width: 285px;
+    height: 118px;
+  }
+
+  .hero-section {
+    padding-top: 42px;
+  }
+
+  .hero-card {
+    padding: 26px 14px 22px;
+  }
+
+
+
+  .share-card {
+    flex-direction: column;
+    text-align: center;
+    gap: 18px;
+  }
+
+  .share-btn-row {
+    justify-content: center;
+  }
+
+  .timeline-container::before {
+    left: 18px;
+  }
+
+  .timeline-time-badge {
+    position: absolute;
+    top: -18px;
+    left: 44px;
+    width: auto;
+    padding-top: 0;
+    font-size: 0.76rem;
+  }
+
+  .timeline-dot {
+    width: 34px;
+    height: 34px;
+  }
+
+  .timeline-item {
+    padding-top: 14px;
+    gap: 12px;
+  }
+
+  .hero-event-details {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 12px 14px;
+    gap: 10px;
+  }
+
+  .hero-venues-compact,
+  .venues-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-separator {
+    display: none;
+  }
+
+  .countdown-wrapper {
+    gap: 6px;
+  }
+
+  .countdown-card {
+    padding: 10px 4px 8px;
+  }
+
+  .countdown-number {
+    font-size: 1.65rem;
+  }
+}
+
+@media (min-width: 681px) {
+  .mobile-bottom-bar {
+    display: none; /* Hide bottom bar on large screens if desired, or keep sticky */
+  }
+  body {
+    padding-bottom: 0;
+  }
+}
